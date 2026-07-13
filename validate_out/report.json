@@ -1,0 +1,99 @@
+{
+  "config": {
+    "L": 0.1,
+    "nx": 40,
+    "h": 0.001,
+    "p": 46000000.0,
+    "beta": 0.02,
+    "alpha": 0.3,
+    "Y0": 370000000.0,
+    "reltol": 1e-06,
+    "maxiter": 80000,
+    "conv_passes": 3,
+    "nV": 1681,
+    "nE": 4880,
+    "mean_edge": 0.0030177669529663693
+  },
+  "gap": "absolute per-pass deflection = beta calibration knob -> needs lab data or converged contact model",
+  "results": [
+    {
+      "test": "T1_convergence",
+      "amp_loose": [
+        0.8554325251713338,
+        1.4315382937841874,
+        1.8912131278027076
+      ],
+      "amp_tight": [
+        0.8555389166924999,
+        1.4317638533350938,
+        1.8910845159029286
+      ],
+      "max_rel_loose_vs_tight": 0.00015753963223824128,
+      "cold_warm_rel": 2.9624877803032888e-05,
+      "passed": true,
+      "note": "loose vs tight per-pass amplitude (warm-start chain bias) + cold/warm agreement on last pass"
+    },
+    {
+      "test": "T2_curvature",
+      "s_dep": 0.004964700538566446,
+      "kappa_rest": 5.198293669865748,
+      "kappa_closed": 5.212935565494767,
+      "kappa_sim": 5.195777745930748,
+      "kappa_h": 0.005204774593621291,
+      "rel_err_vs_rest": 0.00048399034275131806,
+      "nit": 36496,
+      "gnorm": 5.4766545679937087e-14,
+      "passed": true,
+      "note": "kappa_sim vs exact rest curvature; closed-form is leading-order sanity"
+    },
+    {
+      "test": "T3_pullback_det",
+      "frame_indiff_rel_err": 1.758449806507496e-17,
+      "stretch_pullback_ang_err_deg": 0.0,
+      "det_Fp_max": 1.017286437352513,
+      "det_Fp_mean": 1.0051135890323277,
+      "det_Fp_per_pass_max": [
+        1.004972972972973,
+        1.0093459576358614,
+        1.0127276007663062,
+        1.015092724001709,
+        1.0165221315098028,
+        1.017286437352513
+      ],
+      "eps_max": 0.01716943068908023,
+      "passed": true,
+      "note": "pullback: rotation-invariance (frame_indiff) AND stretch-handling (analytic F_el^-1 d_cur on a stretched config); det(F_p) drift = measured volume error (ideal=1.0, =Prod(1+s))"
+    },
+    {
+      "test": "T4_composition",
+      "coaxial_rel_err": 4.956994170615685e-16,
+      "noncoaxial_rel_diff": 0.00046081894532134295,
+      "passed": true,
+      "note": "coaxial split with matched total stretch -> identical metric (machine precision); non-coaxial order -> differs by >>coaxial floor (path-dependent multiplicative F_p)"
+    },
+    {
+      "test": "T5_aliasing",
+      "kappa_by_angle_uniform": {
+        "0.0": 5.195816129983498,
+        "30.0": 5.194448749954366,
+        "45.0": 5.195515145201072
+      },
+      "rel_spread_uniform": 0.00026319761223253947,
+      "bend_content_by_angle_loc": {
+        "0.0": 7.399348819442669e-08,
+        "30.0": 8.160592937466266e-08,
+        "45.0": 8.016945409939813e-08
+      },
+      "rel_spread_deposit_loc": 0.09686318375743543,
+      "amp_by_angle_loc": {
+        "0.0": 0.6354940894221467,
+        "30.0": 0.6941405328043313,
+        "45.0": 0.7121403101926201
+      },
+      "rel_spread_amp_loc": 0.1126170464043207,
+      "passed": true,
+      "note": "uniform-field isotropy (energy, clean) + SHORT-INTERIOR localized band staircase test: deposit content spread is the clean aliasing metric (gated); fold amp is secondary (noisier for a localized band). large deposit spread = real mesh aliasing."
+    }
+  ],
+  "wall_s": 373.8
+}
